@@ -1,0 +1,31 @@
+import express from "express";
+import cors from "cors";
+import { createClient } from "@supabase/supabase-js";
+
+const app = express();
+app.use(cors());
+app.use(express.json());
+
+// 🔥 Mets TES valeurs Supabase ici :
+const supabase = createClient(
+  "https://YOUR_PROJECT_URL.supabase.co",
+  "YOUR_PUBLIC_ANON_KEY"
+);
+
+// ➤ Exemple d’endpoint simple :
+app.get("/", (req, res) => {
+  res.json({ message: "API ImmunBoost opérationnelle 🚀" });
+});
+
+// ➤ Endpoint pour tester Supabase
+app.get("/test", async (req, res) => {
+  const { data, error } = await supabase.from("users").select("*");
+
+  if (error) return res.status(400).json({ error });
+  res.json(data);
+});
+
+const PORT = 4000;
+app.listen(PORT, () => {
+  console.log("Serveur backend démarré sur http://localhost:" + PORT);
+});
