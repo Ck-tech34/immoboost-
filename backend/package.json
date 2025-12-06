@@ -1,0 +1,11 @@
+{
+  "name": "immoboost-backend",
+  "version": "1.0.0",
+  "main": "index.js",
+  "type": "module",
+  "dependencies": {
+    "@supabase/supabase-js": "^2.39.0",
+    "express": "^4.19.0",
+    "cors": "^2.8.5"
+  }
+}
